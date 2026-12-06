@@ -6,7 +6,7 @@ It is also a `HTTP/1.1` server (but I can't give a guarantee it adheres to all t
 
 _note: this is single-threaded, no windows support_
 
-# usage
+## usage
 
 Simply drop the header file in your project and include it like this:
 
@@ -52,11 +52,11 @@ The `raw_body` is a structure which holds an allocated body string and the size 
 
 **important:** the server cleans up this request fully after the handler has been called so if you want this to persist, you must copy all the values (there is a helper function for this)
 
-# why
+## why
 
 Found that some of my projects for CLI tools that I make for myself (to make life easier) sometimes need a drop in web server or something to serve a page. I also used it as a 'learning tool' (just to get into networking a bit more).
 
-# what it cannot yet do / things that could be added
+## what it cannot yet do / things that could be added
 
 There is no support (inside) for compression decoding. At the moment that is _technically_ able to be done by the handler.
 
