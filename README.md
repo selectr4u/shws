@@ -18,9 +18,8 @@ Simply drop the header file in your project and include it like this:
 You can then setup a web server like this:
 
 ```c
-  struct shws_config *cfg =
-      shws_new_config(8059, "127.0.0.1", req_handler, 5, 1);
-  shws_setup_and_run(cfg);
+struct shws_config *cfg = shws_new_config(8059, "127.0.0.1", req_handler, 5, 1);
+shws_setup_and_run(cfg);
 ```
 
 The function definition for `shws_new_config` is:
@@ -40,13 +39,13 @@ typedef void (*shws_handler)(struct shws_request req);
 The request is provided to the handler, and looks like:
 
 ```c
-  int client_fd;
-  char *path;
-  char *query;
-  char *method;
-  char *http_version;
-  struct shws_raw_body raw_body;
-  struct shws_headers_vec headers;
+int client_fd;
+char *path;
+char *query;
+char *method;
+char *http_version;
+struct shws_raw_body raw_body;
+struct shws_headers_vec headers;
 ```
 
 The `raw_body` is a structure which holds an allocated body string and the size of it, and `headers` holds an allocated array of `shws_header`s. The `shws_header` itself has an allocated `key` and `value` in it.
