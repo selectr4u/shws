@@ -52,7 +52,7 @@ static inline void __shws_debug_out(const char *file, int line,
 }
 
 #define malloc __shws_malloc
-#define free __shws_free_debug
+#define free __shws_free
 #define __DEBUG_OUT(expression, ...)                                           \
   __shws_debug_out(__FILE__, __LINE__, expression, ##__VA_ARGS__)
 #else
